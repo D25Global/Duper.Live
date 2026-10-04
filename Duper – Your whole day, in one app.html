@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duper – Your whole day, in one calm app</title>
+<meta name="description" content="Duper brings notes, tasks, health and money into one simple app.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f5f7f4;--tint:#e9f2ee;--ink:#111c19;--mut:#5f6f69;--line:#e6ebe8;--ac:#2563eb;--acd:#1d4fc4;--gr:#2f9e78;--sh:0 24px 50px rgba(17,28,25,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0e1513;--soft:#141d1a;--tint:#182822;--ink:#eef4f1;--mut:#9bada6;--line:#24312d;--ac:#5b8cff;--acd:#7aa2ff;--sh:0 24px 50px rgba(0,0,0,.5)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(90px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:auto;padding:0 24px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.025em;font-weight:800}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:72px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.3rem;display:flex;align-items:center;gap:10px}
+.logo i{width:32px;height:32px;border-radius:10px;background:var(--ac);color:#fff;display:grid;place-items:center;font-style:normal;font-size:1rem}
+nav{display:flex;gap:34px;color:var(--mut);font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--ac);color:#fff;padding:14px 28px;border-radius:99px;font-weight:700;transition:.2s;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn:hover{background:var(--acd);transform:translateY(-2px)}
+.btn.sm{padding:10px 22px;font-size:.92rem}
+.link{font-weight:700;color:var(--ink);border-bottom:2px solid var(--gr);padding-bottom:2px}
+.tog{background:none;border:1px solid var(--line);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;margin-right:10px}
+section{padding:100px 0}
+.hero{padding:80px 0 60px}
+.hero .w{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center}
+.tag{color:var(--gr);font-weight:700;font-size:.9rem;margin-bottom:18px;display:block}
+h1{font-size:clamp(2.6rem,5.6vw,4.4rem);margin-bottom:22px}
+.lead{color:var(--mut);font-size:1.2rem;max-width:460px;margin-bottom:34px}
+.acts{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.panel{background:var(--tint);border-radius:40px;display:flex;justify-content:center;align-items:flex-end;gap:0;padding:44px 20px 0;overflow:hidden;position:relative}
+.panel img{height:min(560px,70vw);width:auto;filter:drop-shadow(0 18px 24px rgba(17,28,25,.22));display:block}
+.panel img+img{margin-left:-40px;margin-top:70px}
+.trust{padding:0 0 30px}
+.trust .w{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 24px}
+.trust b{display:block;font-size:1rem}.trust span{color:var(--mut);font-size:.9rem}
+.head{max-width:560px;margin-bottom:60px}
+.head h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:14px}.head p{color:var(--mut)}
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin-bottom:90px}
+.svc:last-child{margin-bottom:0}
+.svc.rev .panel{order:2}
+.svc .panel{padding-top:36px}.svc .panel img{height:min(430px,64vw)}
+.num{color:var(--gr);font-weight:800;font-size:.9rem}
+.svc h3{font-size:2rem;margin:10px 0 14px}
+.svc p{color:var(--mut);margin-bottom:20px}
+.svc ul{list-style:none;padding:0}
+.svc li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative;font-size:.97rem}
+.svc li:before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--gr)}
+.how{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:50px}
+.steps b{font-size:3rem;color:var(--ac);font-weight:800;display:block;line-height:1;margin-bottom:14px}
+.steps h3{font-size:1.3rem;margin-bottom:8px}.steps p{color:var(--mut);font-size:.97rem}
+.rev3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.rev3 figure{border-top:2px solid var(--ink);padding-top:22px}
+.stars{color:#f5a623;letter-spacing:3px;margin-bottom:10px}
+blockquote{font-size:1.05rem;margin-bottom:16px}
+figcaption{color:var(--mut);font-size:.9rem;font-weight:600}
+.cta{background:var(--tint);border-radius:44px;text-align:center;padding:80px 24px}
+.cta h2{font-size:clamp(2.1rem,4.5vw,3.4rem);margin-bottom:12px}.cta p{color:var(--mut);margin-bottom:30px}
+footer{padding:70px 0 40px}
+footer .w{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h4{font-size:.85rem;color:var(--mut);margin-bottom:14px;font-weight:600}
+footer a,footer p{display:block;font-size:.95rem;margin-bottom:8px}
+footer a:hover{color:var(--ac)}
+.soc{display:flex;gap:10px;margin-top:14px}
+.soc a{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;margin:0;font-weight:800;font-size:.8rem}
+.copy{text-align:center;color:var(--mut);font-size:.85rem;margin-top:50px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){
+.hero .w,.svc{grid-template-columns:1fr;gap:36px}.svc.rev .panel{order:0}
+.trust .w{grid-template-columns:1fr 1fr}.steps,.rev3{grid-template-columns:1fr;gap:34px}
+footer .w{grid-template-columns:1fr 1fr}section{padding:70px 0}
+header .w{height:auto;padding-top:12px;padding-bottom:8px}nav{order:3;width:100%;justify-content:space-between;gap:10px;padding-top:8px;font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="#top"><i>D</i>Duper</a>
+<nav><a href="#services">Services</a><a href="#how">How It Works</a><a href="#reviews">Reviews</a></nav>
+<div><button class="tog" id="tog" aria-label="Toggle theme">◐</button><a class="btn sm dl" href="#">Download</a></div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="w">
+<div class="rv">
+<span class="tag">Notes · Tasks · Health · Money</span>
+<h1>Your whole day, in one app — without the hassle.</h1>
+<p class="lead">Duper brings your habits, plans, finances and private notes together in one calm, simple place.</p>
+<div class="acts"><a class="btn dl" href="#">Download the app</a><a class="link" href="#services">View services →</a></div>
+</div>
+<div class="panel rv"><img src="data:image/webp;base64,UklGRpRIAABXRUJQVlA4WAoAAAAQAAAAggEADwMAQUxQSJgGAAABoEZt2xlJ+krt6rFt27Zt217btq2eWdvG2LZtq53ke98fSVd9hT39DL+ImAARkR5fQlJyvuIdhox87Iuff/lnx8UsSxJxb[...]
+</div></section>
+
+<div class="trust rv"><div class="w">
+<div><b>All-in-one</b><span>All the functionality of the app, in one place</span></div>
+<div><b>Private by design</b><span>Password-protect notes and audio</span></div>
+<div><b>Always on time</b><span>Alerts with ringtone or vibration</span></div>
+<div><b>Clear money view</b><span>Income and expense breakdown</span></div>
+</div></div>
+
+<section id="services"><div class="w">
+<div class="head rv"><h2>Three tools you'll use every day.</h2><p>Everything Duper does, explained simply.</p></div>
+
+<div class="svc rv">
+<div class="panel"><img src="data:image/webp;base64,UklGRqI/AABXRUJQVlA4WAoAAAAQAAAAggEADwMAQUxQSJgGAAABoEZt2xlJ+krt6rFt27Zt217btq2eWdvG2LZtq53ke98fSVd9hT39DL+ImAARkR5fQlJyvuIdhox87Iuff/lnx8UsSxJxbptI[...]
+<div><span class="num">01</span><h3>Secure Notes</h3><p>Three tabs keep every kind of note in order.</p>
+<ul><li>Text Notes, Read Later Links and Voice Notes</li><li>Swipe right to delete, swipe left to edit</li><li>Privacy Vault to password-protect notes and audio</li></ul></div>
+</div>
+
+<div class="svc rev rv">
+<div class="panel"><img src="data:image/webp;base64,UklGRtY/AABXRUJQVlA4WAoAAAAQAAAAggEADwMAQUxQSJgGAAABoEZt2xlJ+krt6rFt27Zt217btq2eWdvG2LZtq53ke98fSVd9hT39DL+ImAARkR5fQlJyvuIdhox87Iuff/lnx8UsSxJxbptI[...]
+<div><span class="num">02</span><h3>Smart Planner</h3><p>See your schedule at a glance and never miss a deadline.</p>
+<ul><li>Full calendar view</li><li>Tasks with detailed descriptions</li><li>Pre-alerts 5 or 30 minutes before</li><li>Ringtone and vibration reminders</li></ul></div>
+</div>
+
+<div class="svc rv">
+<div class="panel"><img src="data:image/webp;base64,UklGRkxMAABXRUJQVlA4WAoAAAAQAAAAggEADwMAQUxQSJgGAAABoEZt2xlJ+krt6rFt27Zt217btq2eWdvG2LZtq53ke98fSVd9hT39DL+ImAARkR5fQlJyvuIdhox87Iuff/lnx8UsSxJxbptI[...]
+<div><span class="num">03</span><h3>Financial Manager</h3><p>Know exactly where your money goes.</p>
+<ul><li>Log every expense and income source</li><li>Visual Expense &amp; Income Breakdown</li><li>Spot spending patterns early</li><li>Plus a home hub with weather, streaks and water tracking</li></ul></div>
+</div>
+</div></section>
+
+<section class="how" id="how"><div class="w">
+<div class="head rv"><h2>Simple from the first tap.</h2></div>
+<div class="steps">
+<div class="rv"><b>1</b><h3>Download &amp; personalise</h3><p>Add your name and profile photo.</p></div>
+<div class="rv"><b>2</b><h3>Add what matters</h3><p>Notes, tasks and transactions in seconds.</p></div>
+<div class="rv"><b>3</b><h3>Stay on track</h3><p>Your home screen shows streaks, hydration and upcoming tasks.</p></div>
+</div></div></section>
+
+<!-- Sample testimonials: replace with real user feedback before launch -->
+<section id="reviews"><div class="w">
+<div class="head rv"><h2>Loved for being simple.</h2></div>
+<div class="rev3">
+<figure class="rv"><div class="stars">★★★★★</div><blockquote>Finally one app instead of four. My day feels lighter.</blockquote><figcaption>Aarav S.</figcaption></figure>
+<figure class="rv"><div class="stars">★★★★★</div><blockquote>The locked notes and swipe gestures are brilliant.</blockquote><figcaption>Meera K.</figcaption></figure>
+<figure class="rv"><div class="stars">★★★★★</div><blockquote>The expense breakdown showed me where my money went.</blockquote><figcaption>Rohan P.</figcaption></figure>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w"><div class="cta rv">
+<h2>Ready to download and use?</h2><p>Everything you manage, finally in one place.</p>
+<a class="btn dl" href="#">Download Duper</a>
+</div></div></section>
+</main>
+
+<footer><div class="w">
+<div><a class="logo" href="#top"><i>D</i>Duper</a><p style="color:var(--mut);margin-top:12px">Productivity, health, finance and security in one app.</p>
+<div class="soc"><a href="https://www.linkedin.com/in/dhiraj7kr/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a><a href="https://github.com/dhiraj7kr" target="_blank" rel="noopener" aria-label="GitHub">gh</a></div></div>
+<div><h4>Explore</h4><a href="#services">Services</a><a href="#how">How It Works</a><a href="#reviews">Reviews</a></div>
+<div><h4>Contact</h4><a href="mailto:dhiraj7kr@gmail.com">dhiraj7kr@gmail.com</a><a href="https://github.com/anextsar/AppPhoto/issues" target="_blank" rel="noopener">Report an issue</a></div>
+<div><h4>Developer</h4><a href="https://www.linkedin.com/in/dhiraj7kr/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/dhiraj7kr" target="_blank" rel="noopener">GitHub</a></div>
+<p class="copy" style="grid-column:1/-1">© 2026 Duper AIO. Designed &amp; built by Dhiraj Kumar.</p>
+</div></footer>
+
+<script>
+var DOWNLOAD_URL="https://github.com/dhiraj7kr"; /* change to your app link */
+[].forEach.call(document.querySelectorAll('.dl'),function(a){a.href=DOWNLOAD_URL;a.target="_blank";a.rel="noopener"});
+var r=document.documentElement;
+try {
+  var savedTheme = localStorage.getItem('th');
+  if (savedTheme) {
+    r.setAttribute('data-theme', savedTheme);
+  } else {
+    r.setAttribute('data-theme', 'light');
+  }
+} catch (e) {
+  r.setAttribute('data-theme', 'light');
+}
+
+document.getElementById('tog').onclick = function(){
+  var current = r.getAttribute('data-theme') || 'light';
+  var next = current === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', next);
+  try { localStorage.setItem('th', next); } catch (e) {}
+};
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+[].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
+</script>
+</body>
+</html>
