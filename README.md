@@ -1,1 +1,1 @@
-# Duper.Live
+# Duper live isduper subsite for duper app
