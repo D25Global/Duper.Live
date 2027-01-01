@@ -1,1 +1,1 @@
-# Duper live isduper subsite for duper app
+# Duper live is duper subsite for duper app
